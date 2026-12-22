@@ -123,4 +123,4 @@ Le mot de passe PostgreSQL se met dans un fichier `.env` (modèle : `.env.exampl
 - **IA comme copilote** : Claude Code utilisé à chaque étape, chaque résultat vérifié par un chiffre de contrôle.
 
 ## Auteur
-**Hamidou Cissé** — Data Analyst · [Portfolio](https://hamidoucisse904-oss.github.io) · [GitHub](https://github.com/hamidoucisse904-oss) · [LinkedIn](#)
+**Hamidou Cissé** — Data Analyst · [Portfolio](https://hamidoucisse904-oss.github.io) · [GitHub](https://github.com/hamidoucisse904-oss) · [LinkedIn](https://www.linkedin.com/in/hamidou-cisse-0a5619334/)
