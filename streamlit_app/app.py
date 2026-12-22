@@ -36,6 +36,15 @@ def usd(x):
     return f"{x:,.0f}".replace(",", "\u202f") + " $"
 
 
+def usd_court(x):
+    """2166163 -> '2,17 M$' ; 423594 -> '424 k$' (pour les cartes KPI étroites)."""
+    if abs(x) >= 1_000_000:
+        return f"{x / 1_000_000:.2f}".replace(".", ",") + " M$"
+    if abs(x) >= 10_000:
+        return f"{x / 1_000:.0f} k$"
+    return usd(x)
+
+
 def pct(x, dec=1):
     return f"{x:.{dec}f}".replace(".", ",") + " %"
 
@@ -137,8 +146,8 @@ def vue_ensemble():
         return f"{100 * (k[cle] / p[cle] - 1):+.1f} %".replace(".", ",")
 
     cols = st.columns(6)
-    cols[0].metric("CA net", usd(k["ca"]), evol("ca"))
-    cols[1].metric("Marge brute", usd(k["marge"]), evol("marge"))
+    cols[0].metric("CA net", usd_court(k["ca"]), evol("ca"), help=f"Valeur exacte : {usd(k['ca'])}")
+    cols[1].metric("Marge brute", usd_court(k["marge"]), evol("marge"), help=f"Valeur exacte : {usd(k['marge'])}")
     cols[2].metric("Taux de marge", pct(k["taux"]), evol("taux"))
     cols[3].metric("Commandes", f"{k['cmd']:,}".replace(",", "\u202f"), evol("cmd"))
     cols[4].metric("Clients actifs", k["clients"], evol("clients"))

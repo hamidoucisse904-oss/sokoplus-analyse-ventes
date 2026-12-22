@@ -6,9 +6,20 @@
 
 > Projet final du bootcamp **« Data Analyst Boosté par l'IA » (DataLendo)**. Entreprise et données **fictives**, créées pour la formation.
 
-🔗 **[Application interactive Streamlit](#)** *(lien à venir)* · 📄 **[Synthèse pour le CODIR (PDF)](05_rapport/synthese.pdf)** · 📊 **[Tableau de bord Power BI](04_powerbi/)**
+🔗 **[Application interactive Streamlit](https://sokoplus-hamidou.streamlit.app)** · 📄 **[Synthèse pour le CODIR (PDF)](05_rapport/synthese.pdf)** · 📊 **[Tableau de bord Power BI](04_powerbi/)**
 
 ![Tableau de bord Power BI — vue d'ensemble](images/dashboard_1_vue_ensemble.png)
+
+<details>
+<summary>📊 Voir les 3 autres pages du tableau de bord</summary>
+
+![Diagnostic de la marge](images/dashboard_2_diagnostic_marge.png)
+
+![Clients](images/dashboard_3_clients.png)
+
+![Recommandations 2027](images/dashboard_4_recommandations.png)
+
+</details>
 
 ## Le contexte
 SokoPlus Distribution approvisionne des commerçants (boutiques, supermarchés, grossistes, hôtels-restaurants) dans **6 capitales d'Afrique** : Kinshasa, Brazzaville, Dakar, Yaoundé, Lomé et Libreville. En 2026, le chiffre d'affaires progresse fortement, mais la rentabilité baisse. La Directrice commerciale demande : **où perd-on de la marge, pourquoi, et que faire en 2027 ?** Elle veut aussi savoir si les objectifs sont atteints, quels clients protéger, et disposer d'un tableau de bord mensuel.
@@ -41,7 +52,7 @@ flowchart LR
     B[2 fichiers Excel] -->|Power Query| C
     C --> D[Python<br/>pandas · Plotly · RFM]
     D -->|segments clients| E
-    C --> E[Power BI<br/>3 pages]
+    C --> E[Power BI<br/>4 pages]
     D --> S[Streamlit<br/>application web]
     E --> F[Synthèse et<br/>recommandations 2027]
 ```
@@ -51,7 +62,7 @@ flowchart LR
 | 1 | **Excel / Power Query** | Nettoyé le catalogue (7 défauts : titres, espaces, catégories mal écrites, doublon, prix en texte…) et dépivoté les objectifs (12 colonnes → 72 lignes), de façon reproductible. Indice : l'Alimentaire a la marge catalogue la plus faible (17 %). → [01_excel](01_excel/) |
 | 2 | **SQL (PostgreSQL)** | Mesuré 11 problèmes de qualité (14 clients en double, 25 écritures de villes, 2 formats de date, 150 lignes en double, commandes orphelines…), construit un modèle en étoile `raw → clean → analytics`, prouvé les chiffres de contrôle et répondu à 9 questions métier. → [02_sql](02_sql/) |
 | 3 | **Python** | Retrouvé les totaux SQL, visualisé les deux pistes, **chiffré chaque cause en dollars**, mesuré l'atteinte des objectifs et segmenté les 882 clients acheteurs (RFM). → [03_python](03_python/) |
-| 4 | **Power BI** | Tableau de bord mensuel de 3 pages (une question par page), modèle en étoile avec table de dates et table Pays, 17 mesures DAX. → [04_powerbi](04_powerbi/) |
+| 4 | **Power BI** | Tableau de bord mensuel de 4 pages (vue d'ensemble, diagnostic de la marge, clients, recommandations 2027), modèle en étoile avec table de dates et table Pays, 19 mesures DAX. → [04_powerbi](04_powerbi/) |
 | 5 | **Streamlit** | Application web interactive (filtres pays, canal, année) qui présente l'analyse. → [streamlit_app](streamlit_app/) |
 | 6 | **Synthèse** | Une page pour le CODIR : constat, causes chiffrées, 4 recommandations, limites. → [05_rapport](05_rapport/) |
 
@@ -107,7 +118,7 @@ Le mot de passe PostgreSQL se met dans un fichier `.env` (modèle : `.env.exampl
 - **Excel / Power Query** : nettoyage reproductible, dépivotage, tableau croisé dynamique.
 - **SQL** : modèle en étoile, CTE, fonctions de fenêtre, vues, contrôles qualité.
 - **Python** : pandas, Plotly, chiffrage d'un impact financier, segmentation RFM, application Streamlit.
-- **Power BI** : modélisation, DAX (CALCULATE, SAMEPERIODLASTYEAR, DIVIDE), storytelling en 3 pages.
+- **Power BI** : modélisation, DAX (CALCULATE, SAMEPERIODLASTYEAR, DIVIDE), storytelling en 4 pages.
 - **Communication** : synthèse d'une page pour une direction, recommandations chiffrées.
 - **IA comme copilote** : Claude Code utilisé à chaque étape, chaque résultat vérifié par un chiffre de contrôle.
 
