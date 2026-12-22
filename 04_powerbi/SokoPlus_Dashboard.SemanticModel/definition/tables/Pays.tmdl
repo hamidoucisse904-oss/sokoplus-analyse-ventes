@@ -1,0 +1,17 @@
+table Pays
+	lineageTag: 20925f17-d293-4176-a37c-cb70ff914458
+
+	column pays
+		lineageTag: e0efc319-6ffe-4634-926d-32bff604471b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: Clients[pays]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pays = calculated
+		mode: import
+		source = DISTINCT ( Clients[pays] )
+
+	annotation PBI_Id = fa02813e929441aaa5811f2a8d5672fb
+

@@ -1,0 +1,158 @@
+table Ventes
+	lineageTag: 2fccea4e-9cf0-4128-b605-00795c80d21b
+
+	column ligne_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bdfc99e5-e6af-4a73-b95d-c09d3690f59a
+		summarizeBy: sum
+		sourceColumn: ligne_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column commande_id
+		dataType: string
+		lineageTag: 0e5f527f-63d6-43c0-a7de-f4db8f3234f8
+		summarizeBy: none
+		sourceColumn: commande_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_commande
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9deb6bf1-aacb-4cae-82a2-e37993136896
+		summarizeBy: none
+		sourceColumn: date_commande
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column client_id
+		dataType: string
+		lineageTag: f63c191a-bffe-42ed-9e97-13246b03a68d
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column produit_id
+		dataType: string
+		lineageTag: 4e54c379-dfee-4e63-915b-54ae448344c9
+		summarizeBy: none
+		sourceColumn: produit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column canal
+		dataType: string
+		lineageTag: cf38984f-a180-4361-b4e0-4fa723835076
+		summarizeBy: none
+		sourceColumn: canal
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantite
+		dataType: int64
+		formatString: 0
+		lineageTag: c60fc6ab-1df7-43cc-8af3-8d4f357889b1
+		summarizeBy: sum
+		sourceColumn: quantite
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix_unitaire
+		dataType: double
+		lineageTag: 056ccfb4-9ee5-4cd5-bdde-2d8e3581b913
+		summarizeBy: sum
+		sourceColumn: prix_unitaire
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cout_unitaire
+		dataType: double
+		lineageTag: 0d54c787-ce60-4044-8389-92ed87fe3b0e
+		summarizeBy: sum
+		sourceColumn: cout_unitaire
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column remise_pct
+		dataType: double
+		lineageTag: ba36d299-fba7-4f92-aabe-8c76c3285dee
+		summarizeBy: sum
+		sourceColumn: remise_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ca_brut
+		dataType: double
+		lineageTag: b9f33bb6-c1aa-40a8-acc0-21522df436df
+		summarizeBy: sum
+		sourceColumn: ca_brut
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column montant_remise
+		dataType: double
+		lineageTag: f4668a27-d8ca-4ec9-a53d-861be7d8a3c5
+		summarizeBy: sum
+		sourceColumn: montant_remise
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ca_net
+		dataType: double
+		lineageTag: fe8c63e9-b5c1-4985-9cfa-04069d66f9c0
+		summarizeBy: sum
+		sourceColumn: ca_net
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cout_total
+		dataType: double
+		lineageTag: af7e3242-8280-4363-976c-935a8d565684
+		summarizeBy: sum
+		sourceColumn: cout_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column marge_brute
+		dataType: double
+		lineageTag: 85570e83-8aab-4f5e-bced-89fc9e6eea8a
+		summarizeBy: sum
+		sourceColumn: marge_brute
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Ventes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Saadjo\Desktop\certification finale\KITS_CLAUDE_CODE\kit_4_powerbi\data\ventes.csv"),[Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"ligne_id", Int64.Type}, {"commande_id", type text}, {"date_commande", type date}, {"client_id", type text}, {"produit_id", type text}, {"canal", type text}, {"quantite", Int64.Type}, {"prix_unitaire", type number}, {"cout_unitaire", type number}, {"remise_pct", type number}, {"ca_brut", type number}, {"montant_remise", type number}, {"ca_net", type number}, {"cout_total", type number}, {"marge_brute", type number}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

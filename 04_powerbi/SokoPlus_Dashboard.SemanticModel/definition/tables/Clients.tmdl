@@ -1,0 +1,75 @@
+table Clients
+	lineageTag: 6b94532d-6dea-40ca-81ee-2df406ef01f1
+
+	column client_id
+		dataType: string
+		lineageTag: 5690027a-0b5d-4a4c-b7cd-1cfe1833ced0
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_client
+		dataType: string
+		lineageTag: 8c1451b9-bc17-4dd1-9137-3f3399628e0c
+		summarizeBy: none
+		sourceColumn: nom_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column type_client
+		dataType: string
+		lineageTag: 5c02fcaf-30e3-4130-9e21-b8ccfafb7e50
+		summarizeBy: none
+		sourceColumn: type_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		lineageTag: 84845b99-e084-4fa2-9ff4-51ed7a2e97f7
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column pays
+		dataType: string
+		lineageTag: 8cdb9f8e-c47f-4e46-a86a-62accb22068f
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_inscription
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ec09b4f4-e72b-4b65-bd61-f311c0aeb41b
+		summarizeBy: none
+		sourceColumn: date_inscription
+
+		variation Variation
+			isDefault
+			relationship: c803b3a2-00cb-49ff-ba73-b65d67294ada
+			defaultHierarchy: LocalDateTable_8c6e278f-389c-417f-b438-f953739dd061.'Hiérarchie de dates'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Clients = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Saadjo\Desktop\certification finale\KITS_CLAUDE_CODE\kit_4_powerbi\data\clients.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"client_id", type text}, {"nom_client", type text}, {"type_client", type text}, {"ville", type text}, {"pays", type text}, {"date_inscription", type date}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

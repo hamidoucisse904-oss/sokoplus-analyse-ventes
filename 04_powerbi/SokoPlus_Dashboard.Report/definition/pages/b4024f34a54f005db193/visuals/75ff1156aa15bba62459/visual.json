@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "75ff1156aa15bba62459",
+  "position": {
+    "x": 648,
+    "y": 396,
+    "z": 16,
+    "height": 160,
+    "width": 616,
+    "tabOrder": 16
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "④ Fixer des objectifs 2027 en CA et en marge",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "15pt",
+                      "color": "#1b4dff"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Taux de marge minimum de 20 % par pays ; prime commerciale liée à la marge, pas seulement au CA.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0b0d12"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Responsable : Direction générale · Aligne les vendeurs sur la rentabilité",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4a4d57"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,95 @@
+table _Mesures
+	lineageTag: 4dc56fc2-ec34-43a0-b84f-53cfc88ae0ea
+
+	measure 'CA Net' = SUM ( Ventes[ca_net] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: a263dec5-f6e2-45d3-b517-6649544e74f0
+
+	measure 'CA Brut' = SUM ( Ventes[ca_brut] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 92e6544c-d5d8-4ead-8e80-11721fa0fb85
+
+	measure Remises = SUM ( Ventes[montant_remise] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 75b1aba4-0023-441b-98ba-2c6c936f9daf
+
+	measure 'Marge Brute' = SUM ( Ventes[marge_brute] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: f4a80110-1857-4f20-a39c-dcae68047f1b
+
+	measure 'Nb Commandes' = DISTINCTCOUNT ( Ventes[commande_id] )
+		formatString: #,0
+		lineageTag: 946a0ca5-40f6-4584-ac9e-27a6299238f3
+
+	measure 'Clients Actifs' = DISTINCTCOUNT ( Ventes[client_id] )
+		formatString: #,0
+		lineageTag: 0b3cd9f5-2ad5-41dd-b664-f422b6263d19
+
+	measure 'Taux de Marge' = DIVIDE ( [Marge Brute], [CA Net] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5096f4cd-0f92-462b-a44c-06f69c040dde
+
+	measure 'Taux de Remise' = DIVIDE ( [Remises], [CA Brut] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1544c49d-17da-4915-9b3f-4ebcf34181c8
+
+	measure 'Panier Moyen' = DIVIDE ( [CA Net], [Nb Commandes] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 398ea90d-2b7c-4a99-ae9f-a029439a4872
+
+	measure 'CA N-1' = CALCULATE ( [CA Net], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 13a30944-53c0-46d1-b279-3b395cd51036
+
+	measure 'Taux de Marge N-1' = CALCULATE ( [Taux de Marge], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: bd745729-c233-4c3a-9373-18bf50f89ecf
+
+	measure 'Évol CA %' = DIVIDE ( [CA Net] - [CA N-1], [CA N-1] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 13ebad94-62dc-4221-aeb3-be2e0b028aba
+
+	measure 'Écart Taux de Marge (pts)' = ( [Taux de Marge] - [Taux de Marge N-1] ) * 100
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		lineageTag: cf4d9e6d-43f7-4bf5-9a54-b7c7559cc0e6
+
+	measure 'Objectif CA' = SUM ( Objectifs[objectif_ca] )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: c660cbb4-da32-4de1-96e7-780790cec6c3
+
+	measure 'Atteinte Objectif %' = DIVIDE ( [CA Net], [Objectif CA] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a0b1846b-a09a-4c51-b3ee-da50bbb2f661
+
+	measure 'Nb Clients à risque' = CALCULATE ( COUNTROWS ( Segments ), Segments[segment] = "À risque" )
+		formatString: #,0
+		lineageTag: e1b0cf08-8a70-40e1-9a53-a6ff35f27686
+
+	measure 'CA Clients à risque' = CALCULATE ( SUM ( Segments[montant] ), Segments[segment] = "À risque" )
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 0b35e59a-c736-4cec-809f-10c3860ad8cf
+
+	measure 'Taux Remise Terrain SN-CM' = CALCULATE ( [Taux de Remise], Ventes[canal] = "Commercial terrain", Pays[pays] IN { "Sénégal", "Cameroun" } )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: cae2ca95-2238-5925-b564-4b411ffca02a
+
+	measure 'Taux Marge Alimentaire' = CALCULATE ( [Taux de Marge], Produits[categorie] = "Alimentaire" )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b5093463-ef18-5b2c-b562-115776fea334
+
+	column x
+		isHidden
+		formatString: 0
+		lineageTag: b8ba5fee-ac70-4a8a-a2cb-54c948866840
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [x]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Mesures = calculated
+		mode: import
+		source = ROW ( "x", BLANK () )
+
+	annotation PBI_Id = bce3af8e05db48f1bd7c8efcdcfb6bbc
+

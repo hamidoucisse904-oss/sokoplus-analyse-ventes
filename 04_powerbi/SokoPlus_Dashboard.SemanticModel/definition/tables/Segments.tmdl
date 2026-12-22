@@ -1,0 +1,72 @@
+table Segments
+	lineageTag: 727e60ca-767f-4a27-8ed1-11ad76d709fd
+
+	column client_id
+		dataType: string
+		lineageTag: 95fa209a-5052-446a-8977-172bef369f4c
+		summarizeBy: none
+		sourceColumn: client_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column recence_j
+		dataType: int64
+		formatString: 0
+		lineageTag: 4bd65641-79dc-413c-a9a4-09d86572936b
+		summarizeBy: sum
+		sourceColumn: recence_j
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequence
+		dataType: int64
+		formatString: 0
+		lineageTag: efb84ec5-f824-4297-a051-1a2108886253
+		summarizeBy: sum
+		sourceColumn: frequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column montant
+		dataType: double
+		lineageTag: 64108368-3bf5-48cf-a187-17de966585b5
+		summarizeBy: sum
+		sourceColumn: montant
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column score_rfm
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a5bef53-d5e6-4708-b7de-5da369e1e0e4
+		summarizeBy: sum
+		sourceColumn: score_rfm
+
+		annotation SummarizationSetBy = Automatic
+
+	column segment
+		dataType: string
+		lineageTag: 16d51295-f899-4f5c-b1cc-b1d8db8d8f92
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Segments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Saadjo\Desktop\certification finale\KITS_CLAUDE_CODE\kit_4_powerbi\data\segments_clients.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"client_id", type text}, {"recence_j", Int64.Type}, {"frequence", Int64.Type}, {"montant", type number}, {"score_rfm", Int64.Type}, {"segment", type text}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

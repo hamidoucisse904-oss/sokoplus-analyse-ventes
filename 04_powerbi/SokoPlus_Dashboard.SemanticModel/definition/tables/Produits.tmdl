@@ -1,0 +1,71 @@
+table Produits
+	lineageTag: 17aeeb29-265b-43eb-9f5f-522f9b179990
+
+	column produit_id
+		dataType: string
+		lineageTag: d0312ba6-8549-491e-be62-5484e9810942
+		summarizeBy: none
+		sourceColumn: produit_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_produit
+		dataType: string
+		lineageTag: 70c09fcb-8db3-42bd-8ef1-69abc57e5354
+		summarizeBy: none
+		sourceColumn: nom_produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column categorie
+		dataType: string
+		lineageTag: 2a5e4b83-f500-4c68-bf9e-3b819da90ac6
+		summarizeBy: none
+		sourceColumn: categorie
+
+		annotation SummarizationSetBy = Automatic
+
+	column fournisseur
+		dataType: string
+		lineageTag: a5e6a378-a401-46fc-b87d-b1b671134534
+		summarizeBy: none
+		sourceColumn: fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix_achat_catalogue
+		dataType: double
+		lineageTag: a899c06e-70e5-4865-9f9c-1f01f0de4f12
+		summarizeBy: none
+		sourceColumn: prix_achat_catalogue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prix_vente_catalogue
+		dataType: double
+		lineageTag: b98a4155-ee88-4430-9109-561f6446af6a
+		summarizeBy: none
+		sourceColumn: prix_vente_catalogue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Produits = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Saadjo\Desktop\certification finale\KITS_CLAUDE_CODE\kit_4_powerbi\data\produits.csv"),[Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"produit_id", type text}, {"nom_produit", type text}, {"categorie", type text}, {"fournisseur", type text}, {"prix_achat_catalogue", type number}, {"prix_vente_catalogue", type number}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

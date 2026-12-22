@@ -1,0 +1,81 @@
+table Date
+	lineageTag: eb14797e-ba9e-454b-a58a-d382ea0b8a7d
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: 9ffb4e25-cfc5-4a4e-b72f-43a650164f76
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année
+		formatString: 0
+		lineageTag: 0dd77969-7867-43d0-9047-2715ffd907da
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'N° mois'
+		formatString: 0
+		lineageTag: 03f73a85-02f1-47d2-af65-6a4eadf29fef
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [N° mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mois
+		lineageTag: 7ff58d4c-172c-4ff2-9e53-c4a2ef87c280
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mois]
+		sortByColumn: 'N° mois'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: d1ea844c-8788-4102-a4b5-279f5f720683
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année-Mois
+		lineageTag: 83137458-4bde-454e-a18e-d2b28322ff47
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année-Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Année-Trimestre
+		lineageTag: 39bcde67-02bc-4aa4-a508-d2277d0f5f96
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année-Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2026, 12, 31 ) ),
+				    "Année", YEAR ( [Date] ),
+				    "N° mois", MONTH ( [Date] ),
+				    "Mois", FORMAT ( [Date], "mmm" ),
+				    "Trimestre", "T" & QUARTER ( [Date] ),
+				    "Année-Mois", FORMAT ( [Date], "yyyy-mm" ),
+				    "Année-Trimestre", YEAR ( [Date] ) & "-T" & QUARTER ( [Date] )
+				)
+
+	annotation PBI_Id = ad7f8c303c1b45d78675c44e105d1c35
+

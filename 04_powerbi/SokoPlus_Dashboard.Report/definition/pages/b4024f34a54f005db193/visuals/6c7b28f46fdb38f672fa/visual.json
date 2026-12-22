@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "6c7b28f46fdb38f672fa",
+  "position": {
+    "x": 16,
+    "y": 84,
+    "z": 10,
+    "height": 160,
+    "width": 616,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "① Plafonner les remises terrain à 6 %",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "15pt",
+                      "color": "#1B4DFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Validation du chef de pays au-delà de 6 %, en priorité au Sénégal et au Cameroun.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B0D12"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Responsable : Directrice commerciale et chefs pays · Gain estimé : ≈ 30 à 35 k$ par an",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A4D57"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "34a9e00859e63d27cfda",
+  "position": {
+    "x": 16,
+    "y": 396,
+    "z": 14,
+    "height": 160,
+    "width": 616,
+    "tabOrder": 14
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "③ Rappeler les clients à risque",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "15pt",
+                      "color": "#1B4DFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Appel des 10 grossistes prioritaires en janvier (liste page Clients) et offre de fidélité ciblée.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B0D12"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Responsable : équipe commerciale terrain · Enjeu : ≈ 140 k$ de CA à protéger",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A4D57"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

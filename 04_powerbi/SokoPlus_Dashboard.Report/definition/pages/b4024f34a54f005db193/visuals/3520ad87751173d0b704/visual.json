@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "3520ad87751173d0b704",
+  "position": {
+    "x": 648,
+    "y": 84,
+    "z": 12,
+    "height": 160,
+    "width": 616,
+    "tabOrder": 12
+  },
+  "visual": {
+    "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "② Répercuter la hausse des coûts alimentaires",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "15pt",
+                      "color": "#1B4DFF"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Révision des prix chaque trimestre et renégociation avec les fournisseurs.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0B0D12"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Responsable : Achats et Direction commerciale · Gain : jusqu'à ≈ 55 k$ en année pleine",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#4A4D57"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

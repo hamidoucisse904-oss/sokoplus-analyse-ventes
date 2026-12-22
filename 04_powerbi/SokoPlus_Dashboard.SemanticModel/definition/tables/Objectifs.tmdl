@@ -1,0 +1,55 @@
+table Objectifs
+	lineageTag: 086db857-d4b3-4e2d-aa9b-473dde2971a3
+
+	column pays
+		dataType: string
+		lineageTag: e1425260-b7d9-45e5-a7f9-dd4cf1ec41f6
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		lineageTag: cf76b8e7-31b1-4eff-90d4-1de497533bdb
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column mois
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 180b0f6f-ee63-4d4c-a006-c3852b9b8d02
+		summarizeBy: none
+		sourceColumn: mois
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column objectif_ca
+		dataType: int64
+		formatString: 0
+		lineageTag: f2c9b690-2c63-42dc-8715-89ff88c72265
+		summarizeBy: sum
+		sourceColumn: objectif_ca
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Objectifs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Saadjo\Desktop\certification finale\KITS_CLAUDE_CODE\kit_4_powerbi\data\objectifs.csv"),[Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				    #"En-têtes promus" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"pays", type text}, {"ville", type text}, {"mois", type date}, {"objectif_ca", Int64.Type}})
+				in
+				    #"Type modifié"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

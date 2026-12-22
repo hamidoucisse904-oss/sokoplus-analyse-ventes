@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "b4024f34a54f005db193",
+  "displayName": "Recommandations 2027",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

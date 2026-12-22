@@ -1,0 +1,35 @@
+relationship c803b3a2-00cb-49ff-ba73-b65d67294ada
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Clients.date_inscription
+	toColumn: LocalDateTable_8c6e278f-389c-417f-b438-f953739dd061.Date
+
+relationship AutoDetected_e57b051b-2bdb-4312-8802-43ba02b500b2
+	fromColumn: Ventes.client_id
+	toColumn: Clients.client_id
+
+relationship AutoDetected_5f54d19b-926b-4826-8c05-10b3858f3d8c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Segments.client_id
+	toColumn: Clients.client_id
+
+relationship AutoDetected_882480ba-1860-406b-99e8-4b63faa390b7
+	fromColumn: Ventes.produit_id
+	toColumn: Produits.produit_id
+
+relationship 24223019-4fae-0569-3a9e-45aaf09318dc
+	fromColumn: Ventes.date_commande
+	toColumn: Date.Date
+
+relationship 4ff48629-c2b1-6d5f-f5b3-f3b8ebd5ef60
+	fromColumn: Objectifs.mois
+	toColumn: Date.Date
+
+relationship 5db5ee9d-de0f-af5b-f90c-c5f016570689
+	fromColumn: Clients.pays
+	toColumn: Pays.pays
+
+relationship 6ab2cf7d-bf39-fd0a-566c-3672f07ab2b5
+	fromColumn: Objectifs.pays
+	toColumn: Pays.pays
+
