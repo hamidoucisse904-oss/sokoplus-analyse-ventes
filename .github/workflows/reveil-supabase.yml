@@ -7,7 +7,7 @@ name: Réveil Supabase
 on:
   schedule:
     - cron: "23 7 * * 1,4"   # lundi et jeudi à 07:23 UTC
-  workflow_dispatch:          # bouton « Run workflow » pour tester à la main
+  workflow_dispatch:          # bouton « Exécuter le flux de travail » pour tester
 
 jobs:
   reveil:
@@ -20,15 +20,17 @@ jobs:
           PGPASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
           PGSSLMODE: require
         run: |
-          URL=$(echo "$DB_URL" | sed -E 's/:\[[^]]*\]@/@/')
+          URL=$(printf '%s' "$DB_URL" | tr -d '[:space:]' | sed -E 's/:\[[^]]*\]@/@/')
+          if [ -z "$URL" ]; then echo "::error::Le secret SUPABASE_DB_URL est vide."; exit 1; fi
           psql "$URL" -v ON_ERROR_STOP=1 -c "SELECT COUNT(*) AS clients, NOW() AS reveil FROM clean.dim_client;"
 
       - name: Projet 2 (adnsdori) - démos
+        if: always()
         env:
           DB_URL: ${{ secrets.SUPABASE2_DB_URL }}
           PGPASSWORD: ${{ secrets.SUPABASE2_DB_PASSWORD }}
           PGSSLMODE: require
         run: |
-          if [ -z "$DB_URL" ]; then echo "Secrets du projet 2 absents : étape ignorée."; exit 0; fi
-          URL=$(echo "$DB_URL" | sed -E 's/:\[[^]]*\]@/@/')
+          URL=$(printf '%s' "$DB_URL" | tr -d '[:space:]' | sed -E 's/:\[[^]]*\]@/@/')
+          if [ -z "$URL" ]; then echo "Secrets du projet 2 absents : étape ignorée."; exit 0; fi
           psql "$URL" -v ON_ERROR_STOP=1 -c "SELECT COUNT(*) AS tables_publiques, NOW() AS reveil FROM information_schema.tables WHERE table_schema = 'public';"
